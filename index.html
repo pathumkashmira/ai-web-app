@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Master | ශ්‍රී ලංකාවේ AI කේන්ද්‍රස්ථානය</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        
+        /* වීදුරු වගේ පෙනෙන Glass Effect එක */
+        .glass {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(to right, #60a5fa, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-white min-h-screen">
+
+    <nav class="fixed w-full z-50 glass border-b border-slate-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-robot text-3xl text-blue-400"></i>
+                    <span class="font-extrabold text-2xl tracking-tight">AI<span class="text-blue-500">Master</span></span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#" class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-full font-medium transition">Submit Tool</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="relative pt-32 pb-12 sm:pt-40 sm:pb-16 text-center px-4">
+        <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight mb-6">
+            <span class="block">Discover the Best</span>
+            <span class="block gradient-text">AI Tools in Sinhala</span>
+        </h1>
+        <p class="mt-4 max-w-2xl mx-auto text-xl text-slate-400">
+            ලංකාවේ අපිට ගැලපෙන හොඳම AI Tools දැන් එකම තැනකින්. ඔබේ වැඩ ලේසි කරගන්න.
+        </p>
+        
+        <div class="mt-10 max-w-xl mx-auto relative">
+            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                <i class="fa-solid fa-search text-slate-400"></i>
+            </div>
+            <input type="text" id="searchInput" 
+                class="block w-full pl-10 pr-3 py-4 border border-slate-700 rounded-2xl leading-5 bg-slate-800 text-slate-300 placeholder-slate-500 focus:outline-none focus:bg-slate-900 focus:ring-2 focus:ring-blue-500 transition duration-300 shadow-lg"
+                placeholder="මොන වගේ ටූල් එකක්ද ඕනේ? (Search here...)" autofocus>
+        </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 mb-8 flex flex-wrap justify-center gap-3">
+        <button onclick="filterCategory('all')" class="px-4 py-2 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sm font-medium transition">All</button>
+        <button onclick="filterCategory('Writing')" class="px-4 py-2 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sm font-medium transition">Writing</button>
+        <button onclick="filterCategory('Image')" class="px-4 py-2 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sm font-medium transition">Image Generation</button>
+        <button onclick="filterCategory('Productivity')" class="px-4 py-2 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sm font-medium transition">Productivity</button>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+        <div id="toolsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            </div>
+    </div>
+
+    <footer class="border-t border-slate-800 mt-auto py-8 text-center text-slate-500 text-sm">
+        <p>&copy; 2025 AI Master Sri Lanka. Built with ❤️ for our community.</p>
+    </footer>
+
+    <script>
+        // මචං, මෙතන තියෙන්නේ අපේ "Database" එක. අලුත් ටූල් එකක් ආවම මේ ලිස්ට් එකට එකතු කරන්න.
+        const tools = [
+            {
+                name: "ChatGPT",
+                category: "Writing",
+                desc: "ප්‍රශ්න අහන්න, ලිපි ලියාගන්න, කෝඩින් කරගන්න හොඳම AI එක.",
+                icon: "fa-message",
+                color: "text-green-400",
+                link: "https://chat.openai.com"
+            },
+            {
+                name: "Midjourney",
+                category: "Image",
+                desc: "ඔයා හිතන ඕනෑම දෙයක් පින්තූරයක් බවට පත් කරගන්න.",
+                icon: "fa-image",
+                color: "text-purple-400",
+                link: "https://www.midjourney.com"
+            },
+            {
+                name: "Notion AI",
+                category: "Productivity",
+                desc: "ඔයාගේ Notes සහ වැඩ පිළිවෙල කරන සුපිරි ටූල් එකක්.",
+                icon: "fa-list-check",
+                color: "text-white",
+                link: "https://www.notion.so"
+            },
+            {
+                name: "Canva Magic",
+                category: "Image",
+                desc: "ඩිසයින් කරන අයට මැජික් වගේ වැඩ කරන ලේසිම ටූල් එක.",
+                icon: "fa-palette",
+                color: "text-blue-400",
+                link: "https://www.canva.com"
+            },
+            {
+                name: "Grammarly",
+                category: "Writing",
+                desc: "ඉංග්‍රීසි ග්‍රැමර් සහ ස්පෙලින් හදාගන්න උදව් වෙන මිතුරෙක්.",
+                icon: "fa-pen-nib",
+                color: "text-green-500",
+                link: "https://www.grammarly.com"
+            },
+            {
+                name: "ElevenLabs",
+                category: "Productivity",
+                desc: "වචන ටිකක් දුන්නම ඒක කටහඬකින් කියවන සුපිරිම AI එක.",
+                icon: "fa-microphone",
+                color: "text-orange-400",
+                link: "https://elevenlabs.io"
+            }
+        ];
+
+        const grid = document.getElementById('toolsGrid');
+        const searchInput = document.getElementById('searchInput');
+
+        // කාඩ් ටික පෙන්නන Function එක
+        function renderTools(filterText = "", categoryFilter = "all") {
+            grid.innerHTML = "";
+            
+            const filtered = tools.filter(tool => {
+                const matchesSearch = tool.name.toLowerCase().includes(filterText.toLowerCase()) || 
+                                      tool.desc.toLowerCase().includes(filterText.toLowerCase());
+                const matchesCategory = categoryFilter === "all" || tool.category === categoryFilter;
+                return matchesSearch && matchesCategory;
+            });
+
+            filtered.forEach(tool => {
+                const card = `
+                    <div class="glass p-6 rounded-2xl hover:bg-slate-800/50 transition duration-300 group cursor-pointer relative overflow-hidden">
+                        <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition">
+                            <i class="fa-solid ${tool.icon} text-6xl"></i>
+                        </div>
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-12 h-12 rounded-full bg-slate-700 flex items-center justify-center text-xl">
+                                <i class="fa-solid ${tool.icon} ${tool.color}"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-white group-hover:text-blue-400 transition">${tool.name}</h3>
+                                <span class="text-xs font-semibold px-2 py-1 bg-slate-700 rounded text-slate-300">${tool.category}</span>
+                            </div>
+                        </div>
+                        <p class="text-slate-400 text-sm mb-6 leading-relaxed">${tool.desc}</p>
+                        <a href="${tool.link}" target="_blank" class="inline-flex items-center text-blue-400 font-semibold hover:text-blue-300 transition">
+                            Visit Website <i class="fa-solid fa-arrow-right ml-2 text-sm"></i>
+                        </a>
+                    </div>
+                `;
+                grid.innerHTML += card;
+            });
+        }
+
+        // Search Logic
+        searchInput.addEventListener('keyup', (e) => {
+            renderTools(e.target.value);
+        });
+
+        // Category Filter Logic
+        window.filterCategory = function(cat) {
+            renderTools(searchInput.value, cat);
+        }
+
+        // මුලින්ම සයිට් එක Load වෙද්දී
+        renderTools();
+    </script>
+</body>
+</html>
